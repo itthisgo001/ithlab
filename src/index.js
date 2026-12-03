@@ -204,6 +204,41 @@ export default {
     const url =
       new URL(request.url);
 
+    // 주소를 ithlab.kr 하나로 모은다.
+    // class.ithlab.kr/ 는 자료실 첫 화면(/class/)으로,
+    // 나머지 경로(/aws/ 등)는 같은 경로로 보낸다.
+    // 308은 POST(수업 비밀번호 제출)도 그대로 넘긴다.
+    if (
+      url.hostname === "class.ithlab.kr" ||
+      url.hostname === "www.ithlab.kr"
+    ) {
+
+      const path =
+        url.hostname === "class.ithlab.kr" &&
+        url.pathname === "/"
+          ? "/class/"
+          : url.pathname;
+
+      return Response.redirect(
+        `https://ithlab.kr${path}${url.search}`,
+        308
+      );
+
+    }
+
+    // 예전 YouTube 강의 페이지는 홈의 목차로 옮겼다.
+    if (
+      url.pathname === "/youtube" ||
+      url.pathname.startsWith("/youtube/")
+    ) {
+
+      return Response.redirect(
+        `${url.origin}/#lectures`,
+        301
+      );
+
+    }
+
     const course =
       getCourse(url.pathname);
 
@@ -528,7 +563,7 @@ function unavailablePage(course) {
             ${course}
         </div>
 
-        <a href="/">
+        <a href="/class/">
             ← 전체 자료실로 돌아가기
         </a>
 
@@ -688,7 +723,7 @@ function notFoundPage(pathname) {
             ${pathname}
         </div>
 
-        <a href="/">
+        <a href="/class/">
             ← 전체 자료실로 돌아가기
         </a>
 
