@@ -1,0 +1,63 @@
+/*
+  강의자료실(/class/)과 과목 페이지(/cyber/ 등) 전용. home.css 다음에 불러온다.
+  휴대폰 기준이고 768px와 1200px에서 넓힌다.
+*/
+.nav a[aria-current="page"] { color: #fff; background: rgba(0, 0, 0, .22); }
+
+/* 작은 칠판 */
+.board-sm { padding-bottom: 40px; }
+.board-sm h1 { font-size: 34px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chips a { padding: 6px 12px; border: 2px dashed var(--chalk-faint); border-radius: 999px; font-size: 14px; color: var(--chalk); text-decoration: none; }
+.chips a:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* 분야 색 */
+.cat-blue { --tape: #a9d8f2; } .cat-yellow { --tape: #f6e27f; } .cat-green { --tape: #b5e3a8; }
+.cat-cyan { --tape: #9fe0dc; } .cat-orange { --tape: #f7c08a; } .cat-pink { --tape: #f6aebf; }
+.cat .sec-title { border-bottom-color: var(--wall-line); }
+.cat .sec-title::after { content: ""; flex: none; width: 34px; height: 10px; margin-left: 4px; border-radius: 2px; background: var(--tape); transform: rotate(-4deg); align-self: center; }
+
+/* 과목 교안 카드 */
+.subjects { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+.subj { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: start; padding: 18px 16px 14px; background: #fffbf2; border: 1px solid #e2d6bd; border-radius: 4px; color: var(--paper-ink); text-decoration: none; box-shadow: 0 6px 14px rgba(70, 45, 20, .1); transition: transform .15s, box-shadow .15s; }
+.subj::before { content: ""; position: absolute; top: -8px; left: 22px; width: 56px; height: 16px; background: var(--tape); opacity: .85; transform: rotate(-3deg); }
+a.subj:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(70, 45, 20, .16); }
+.subj .ico { grid-row: span 3; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #f3ead6; font-size: 22px; }
+.subj b { font-size: 17px; }
+.subj > span:not(.ico) { color: #6b665a; font-size: 14px; }
+.subj em { justify-self: start; margin-top: 8px; padding: 1px 8px; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 700; }
+.subj.lock em { background: #2f4a3d; color: #f1f0e6; }
+.subj.soon { background: #f7f1e4; box-shadow: none; }
+.subj.soon b, .subj.soon .ico { opacity: .7; }
+.subj.soon em { background: rgba(0, 0, 0, .07); color: #7a7264; }
+@media (prefers-reduced-motion: reduce) { .subj { transition: none; } }
+
+.back-home { display: inline-block; color: var(--wood-dark); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--wood); }
+
+/* 과목 페이지(/cyber/ 등) */
+.back { display: inline-block; margin-bottom: 8px; color: var(--chalk-dim); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--yellow); }
+.board-sm .sub { margin: 10px 0 0; color: var(--chalk-dim); }
+.resources { display: grid; gap: 12px; margin-top: 18px; }
+.res { display: flex; align-items: center; gap: 14px; padding: 16px; background: #fffbf2; border: 1px solid #e2d6bd; border-left: 5px solid var(--wood); border-radius: 4px; color: var(--paper-ink); text-decoration: none; }
+.res:hover { border-color: var(--wood); }
+.res .ico { font-size: 22px; }
+.res b { flex: 1; font-size: 16px; }
+.res .arrow { color: var(--wood); font-weight: 700; }
+.modules { margin: 18px 0 0; padding: 6px 18px; list-style: none; background: #fffbf2; border: 1px solid #e2d6bd; border-radius: 4px; background-image: repeating-linear-gradient(transparent 0 55px, #ece3cf 55px 56px); }
+.modules a { display: flex; align-items: baseline; gap: 10px; min-height: 56px; padding: 15px 0; color: var(--paper-ink); text-decoration: none; }
+.modules a b { flex: none; min-width: 84px; font-family: var(--mono); font-size: 13px; color: var(--brick); }
+.modules a span { flex: 1; }
+.modules a:hover span { background: linear-gradient(transparent 55%, #fff176 55%); }
+.modules a::after { content: "↗"; color: #b4a88f; }
+
+@media (min-width: 768px) {
+  .board-sm h1 { font-size: 46px; }
+  .subjects { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .resources { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1200px) {
+  .board-sm { display: block; }
+  .subjects { grid-template-columns: repeat(3, 1fr); }
+}
